@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0048ad", // Professional Blue
+                        "accent-gold": "#daa60b", // Vibrant Metallic Gold
+                        "accent-lilac": "#b19cd9", // Soothing Lilac
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-slate-200 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-3 lg:px-12">
+<div class="flex items-center gap-4">
+<div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-accent-lilac to-accent-gold text-white shadow-lg">
+<span class="material-symbols-outlined">health_metrics</span>
+</div>
+<h2 class="text-xl font-extrabold tracking-tight text-primary">Auris</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center max-w-md mx-8">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full rounded-full border-none bg-slate-100 dark:bg-slate-800 py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search patients, records, or labs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-accent-gold" style="background-color: #daa60b;"></span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-accent-lilac p-0.5">
+<img alt="Doctor Profile" class="h-full w-full rounded-full object-cover" data-alt="Professional portrait of a male doctor Julian" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArpVryZXXobpYN6Pbs-eA0IxbLBNERqPi6vaTZMy7I5xtmyrw8Xw2LUU8GSIPLD9oPPcacxA_LgfhLmRooGjPMhpdMGzipJmGoKuOqWMEcqgeUanpW2XTvMBA2sDrVIZI6_eAqtOicmlwkdKN24urbnUYjt6hp2ge-UANC-8SDzDo0lh3ZWDJP-R8gs2kpuIM1ainGbjmbKOkWB70FlCtKwDvI7ZnZyxgunj09943-RXUctI5c8dD1oXZahTqqVB3RFfmRPUYg622T"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-slate-200 bg-white dark:bg-background-dark p-6 gap-8">
+<div class="flex flex-col gap-2">
+<p class="px-3 text-xs font-bold uppercase tracking-wider text-slate-400">Main Menu</p>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white shadow-md shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+<span class="font-medium text-sm">Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">group</span>
+<span class="font-medium text-sm">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[22px]">analytics</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4 rounded-xl bg-gradient-to-br from-accent-lilac/10 to-primary/10 border border-primary/10">
+<p class="text-xs font-bold text-primary mb-1">Auris Premium</p>
+<p class="text-[11px] text-slate-500 mb-3">AI Diagnostics is currently active.</p>
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Welcome Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Professional Dashboard</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1 font-medium">Welcome back, <span class="text-primary font-bold">Dr. Julian</span>. Ready for today's sessions?</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span> Export Report
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">add</span> New Entry
+                            </button>
+</div>
+</div>
+<!-- Top KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="group flex flex-col gap-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<div class="flex items-center justify-between">
+<div class="p-2 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-bold text-green-500 bg-green-50 dark:bg-green-500/10 px-2 py-1 rounded">+12.5%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Monthly Revenue</p>
+<p class="text-2xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">$12,450.00</p>
+</div>
+</div>
+<div class="group flex flex-col gap-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-accent-lilac/5 rounded-bl-full transition-transform group-hover:scale-110"></div>
+<div class="flex items-center justify-between">
+<div class="p-2 rounded-lg bg-accent-lilac/10 text-accent-lilac">
+<span class="material-symbols-outlined">sentiment_very_satisfied</span>
+</div>
+<span class="text-xs font-bold text-green-500 bg-green-50 dark:bg-green-500/10 px-2 py-1 rounded">+2.1%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Patient Satisfaction</p>
+<p class="text-2xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">98%</p>
+</div>
+</div>
+<div class="group flex flex-col gap-4 rounded-2xl bg-white dark:bg-slate-800 p-6 shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-accent-gold/5 rounded-bl-full transition-transform group-hover:scale-110" style="background-color: rgba(218, 166, 11, 0.05);"></div>
+<div class="flex items-center justify-between">
+<div class="p-2 rounded-lg bg-accent-gold/10 text-accent-gold" style="background-color: rgba(218, 166, 11, 0.1);">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<span class="text-xs font-bold text-green-500 bg-green-50 dark:bg-green-500/10 px-2 py-1 rounded">+5.8%</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Completed Sessions</p>
+<p class="text-2xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">142</p>
+</div>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left/Middle Column: Performance Graphs -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Revenue Trend Card -->
+<div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-lg font-bold text-slate-800 dark:text-white">Performance Analytics</h3>
+<select class="text-sm border-slate-200 rounded-lg dark:bg-slate-700 dark:border-slate-600">
+<option>Last 6 Months</option>
+<option>Last 12 Months</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<!-- Simple bar chart representation -->
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-32 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-3/4 transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">JAN</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-40 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-2/3 transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">FEB</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-48 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-4/5 transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">MAR</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-56 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-full transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">APR</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-44 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-3/4 transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">MAY</span>
+</div>
+<div class="flex flex-col items-center gap-2 w-full">
+<div class="w-full bg-primary/20 rounded-t-lg h-52 relative overflow-hidden group">
+<div class="absolute bottom-0 w-full bg-primary h-5/6 transition-all group-hover:opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">JUN</span>
+</div>
+</div>
+</div>
+<!-- Lab Reports / Recent Activity -->
+<div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-800 dark:text-white">Recent Lab Reports</h3>
+<a class="text-sm font-bold text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex items-center justify-center rounded-xl bg-accent-lilac/20 text-accent-lilac">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-white">Blood Analysis - Sarah Chen</p>
+<p class="text-[12px] text-slate-500">Hematology Report • 2 hours ago</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold rounded-full">NORMAL</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex items-center justify-center rounded-xl bg-accent-gold/20 text-accent-gold" style="background-color: rgba(218, 166, 11, 0.2);">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800 dark:text-white">MRI Spinal - David Miller</p>
+<p class="text-[12px] text-slate-500">Imaging Diagnostics • 5 hours ago</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-[#daa60b] dark:text-[#daa60b] text-[10px] font-bold rounded-full">PENDING REVIEW</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Today's Schedule Timeline -->
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col h-full">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-800 dark:text-white">Today's Schedule</h3>
+<span class="text-xs font-bold text-slate-400">Oct 24, 2023</span>
+</div>
+<div class="relative flex-1">
+<!-- Timeline line -->
+<div class="absolute left-3 top-0 bottom-0 w-0.5 bg-slate-100 dark:bg-slate-700"></div>
+<div class="space-y-8 relative">
+<!-- Timeline Item 1 -->
+<div class="relative pl-10">
+<div class="absolute left-1.5 top-1.5 h-3 w-3 rounded-full bg-primary border-2 border-white dark:border-slate-800 z-10 shadow-sm shadow-primary/40"></div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-black uppercase text-primary tracking-wider">09:00 AM - 09:45 AM</span>
+<span class="material-symbols-outlined text-slate-300 text-sm">more_vert</span>
+</div>
+<div class="p-4 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10">
+<p class="text-sm font-bold text-slate-800 dark:text-white">Consultation: Robert Fox</p>
+<p class="text-[12px] text-slate-500 mt-0.5">Physical Therapy • Initial Session</p>
+<div class="flex -space-x-2 mt-3">
+<img alt="Avatar" class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-slate-800" data-alt="Patient Robert Fox portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt35wz7H9_CVeHb7HbniDqTzwD_o_hWcQYei1MXz52V8i9r1-H_wfLxol2hegFFqbyTltUosFpmD_9A9JFhd6x2vyToABEQsp37MtLHx0FS4jPcRfNED-pEDqiq5TKkfpRCWs52HpamYzdYZgABaRunsrpS3GSqROcmUuPQ6sLJjOSI7fi_pYJlqPvPiWkyt3KoWTCDOWN8gAGfNXRIEkOmn2oeAsUqRqUhf4KbuIV0reOnSK_4NIOixe1mGDx2QOKJiLIAU3VC5Jt"/>
+<div class="h-6 w-6 rounded-full bg-primary text-[8px] flex items-center justify-center text-white ring-2 ring-white dark:ring-slate-800">+2</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 - Active/Upcoming -->
+<div class="relative pl-10">
+<div class="absolute left-1.5 top-1.5 h-3 w-3 rounded-full bg-accent-lilac border-2 border-white dark:border-slate-800 z-10 shadow-sm shadow-accent-lilac/40 scale-125"></div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-black uppercase text-accent-lilac tracking-wider">11:30 AM - 12:30 PM</span>
+<span class="px-2 py-0.5 bg-accent-lilac text-white text-[8px] font-bold rounded-full">IN PROGRESS</span>
+</div>
+<div class="p-4 rounded-2xl bg-accent-lilac/5 border border-accent-lilac/20">
+<p class="text-sm font-bold text-slate-800 dark:text-white">Post-Op Checkup: Alice Wang</p>
+<p class="text-[12px] text-slate-500 mt-0.5">Neurology Wing • Room 402</p>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-10">
+<div class="absolute left-1.5 top-1.5 h-3 w-3 rounded-full bg-slate-300 dark:bg-slate-600 border-2 border-white dark:border-slate-800 z-10"></div>
+<div class="flex flex-col gap-1 opacity-60">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-black uppercase text-slate-500 tracking-wider">02:00 PM - 03:00 PM</span>
+</div>
+<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700">
+<p class="text-sm font-bold text-slate-800 dark:text-white">Team Meeting</p>
+<p class="text-[12px] text-slate-500 mt-0.5">Staff Lounge • Conference Call</p>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative pl-10">
+<div class="absolute left-1.5 top-1.5 h-3 w-3 rounded-full bg-accent-gold border-2 border-white dark:border-slate-800 z-10 shadow-sm shadow-accent-gold/40" style="background-color: #daa60b;"></div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-black uppercase text-accent-gold tracking-wider" style="color: #daa60b;">04:30 PM - 05:00 PM</span>
+</div>
+<div class="p-4 rounded-2xl bg-accent-gold/5 border border-accent-gold/20" style="border-color: rgba(218, 166, 11, 0.2);">
+<p class="text-sm font-bold text-slate-800 dark:text-white">Follow-up: Kevin Hart</p>
+<p class="text-[12px] text-slate-500 mt-0.5">Cardiology • Telehealth Call</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-xl hover:bg-slate-200 transition-colors">
+                                    FULL SCHEDULE
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

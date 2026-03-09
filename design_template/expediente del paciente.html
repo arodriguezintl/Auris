@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Auris - Patient Record &amp; History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0048ad", // Blue from palette
+                        "accent-gold": "#daa60b", // Vibrant Metallic Gold
+                        "accent-lilac": "#dcd0ff", // Lilac
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0f1723",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200" style="font-family: 'Inter', sans-serif;">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-gradient-to-br from-primary via-accent-lilac to-accent-gold rounded-lg flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined text-sm">health_metrics</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-extrabold tracking-tight">Auris</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Patients</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Records</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Alerts</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-slate-400" placeholder="Search patient ID..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-9 rounded-full bg-accent-gold/20 flex items-center justify-center border-2 border-accent-gold" data-alt="User profile avatar placeholder" style="border-color: #daa60b; background-color: rgba(218, 166, 11, 0.2);">
+<span class="material-symbols-outlined text-accent-gold" style="color: #daa60b;">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col lg:flex-row">
+<!-- Left Sidebar Navigation -->
+<aside class="w-full lg:w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3 p-3 bg-accent-lilac/30 dark:bg-accent-lilac/10 rounded-xl border border-accent-lilac/50">
+<div class="size-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE_d6_I9w_YgpqNo80JchhTeJYIxKRi6HtQkzTERcq3mzV2PcrQvUR4hrmQQ85qYtmVohG2GuMNVJQfShn2Z1jEDlbE5o0lENsXvdcOVKI74mE0UBFWBJ_7BbqKbnPA_WoKsdIjruN67eaJ1w_sQqrePhaA1ofsqLhyrVt5REQdXJGEujlKkPDe70JMB-8u_ov0rj6SaiUuj37tPI4_VpNtLm9iOIz6IUBgN6GBTwFTOCTpocpIfBvSJZ9AUAE9c52jIG907ZEAZlR"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-slate-900 dark:text-white text-sm">Sarah Jenkins</h3>
+<p class="text-xs text-slate-500">ID: #88293-AJ</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-2">Patient Menu</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span class="text-sm font-semibold">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white shadow-md shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-sm font-semibold">Medical History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span class="text-sm font-semibold">Vital Signs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="text-sm font-semibold">Prescriptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">lab_research</span>
+<span class="text-sm font-semibold">Lab Reports</span>
+</a>
+</div>
+<div class="mt-auto border-t border-slate-100 dark:border-slate-800 pt-6">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-semibold">Record Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 bg-background-light dark:bg-background-dark p-6 lg:p-10 space-y-8 max-w-[1200px]">
+<!-- Patient Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-accent-gold/10 text-accent-gold text-[10px] font-bold uppercase rounded border border-accent-gold/20 tracking-wider">In-Patient</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold uppercase rounded border border-green-200 tracking-wider">Stable</span>
+</div>
+<h1 class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Sarah Jenkins</h1>
+<p class="text-slate-500 dark:text-slate-400 flex items-center gap-3">
+<span>Female • 34 years old</span>
+<span class="text-slate-300">|</span>
+<span>O- Positive</span>
+<span class="text-slate-300">|</span>
+<span>Weight: 64kg</span>
+</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                            Print Record
+                        </button>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                            Update Record
+                        </button>
+</div>
+</div>
+<!-- Vitals Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-rose-50 dark:bg-rose-900/20 rounded-lg text-rose-500">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<span class="text-rose-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+                                2.4%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Heart Rate</p>
+<div class="flex items-baseline gap-1 mt-1">
+<h4 class="text-2xl font-black text-slate-900 dark:text-white leading-none">72</h4>
+<span class="text-xs text-slate-400 uppercase font-bold">bpm</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-blue-500">
+<span class="material-symbols-outlined">blood_pressure</span>
+</div>
+<span class="text-green-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                1.1%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Blood Pressure</p>
+<div class="flex items-baseline gap-1 mt-1">
+<h4 class="text-2xl font-black text-slate-900 dark:text-white leading-none">120/80</h4>
+<span class="text-xs text-slate-400 uppercase font-bold">mmhg</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg text-cyan-500">
+<span class="material-symbols-outlined">air</span>
+</div>
+<span class="text-slate-400 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">horizontal_rule</span>
+                                0.0%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">SpO2</p>
+<div class="flex items-baseline gap-1 mt-1">
+<h4 class="text-2xl font-black text-slate-900 dark:text-white leading-none">98</h4>
+<span class="text-xs text-slate-400 uppercase font-bold">%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-orange-50 dark:bg-orange-900/20 rounded-lg text-orange-500">
+<span class="material-symbols-outlined">device_thermostat</span>
+</div>
+<span class="text-green-500 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                0.2%
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Temperature</p>
+<div class="flex items-baseline gap-1 mt-1">
+<h4 class="text-2xl font-black text-slate-900 dark:text-white leading-none">98.6</h4>
+<span class="text-xs text-slate-400 uppercase font-bold">°F</span>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- History Timeline -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">clinical_notes</span>
+                                Clinical History
+                            </h3>
+<button class="text-primary text-sm font-bold hover:underline">View All</button>
+</div>
+<div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary/50 before:via-accent-lilac/30 before:to-transparent">
+<!-- Timeline Item 1 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-slate-900 bg-primary text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+<span class="material-symbols-outlined text-[18px]">vaccines</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<time class="font-bold text-slate-900 dark:text-white text-sm">Oct 12, 2023</time>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-accent-lilac text-primary uppercase">Treatment</span>
+</div>
+<h4 class="text-slate-800 dark:text-slate-200 font-bold text-base mb-1">Routine Post-Op Checkup</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Follow-up after minor laparoscopic procedure. Incisions healing well, patient reporting minimal discomfort.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-slate-900 bg-accent-gold text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2" style="background-color: #daa60b;">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<time class="font-bold text-slate-900 dark:text-white text-sm">Sep 28, 2023</time>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase">Lab Results</span>
+</div>
+<h4 class="text-slate-800 dark:text-slate-200 font-bold text-base mb-1">Full Blood Count Analysis</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Hemoglobin levels stable. WBC slightly elevated but within acceptable post-op margins.</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-slate-900 bg-slate-400 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+</div>
+<div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+<div class="flex items-center justify-between space-x-2 mb-1">
+<time class="font-bold text-slate-900 dark:text-white text-sm">Sep 15, 2023</time>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-600 uppercase">Procedure</span>
+</div>
+<h4 class="text-slate-800 dark:text-slate-200 font-bold text-base mb-1">Laparoscopic Cholecystectomy</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Successful removal of gallbladder. Discharged after 24 hours observation. No complications during surgery.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Medical Alerts & Prescriptions -->
+<div class="space-y-8">
+<!-- Medical Alerts Section -->
+<div class="space-y-4">
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-500">warning</span>
+                                Medical Alerts
+                            </h3>
+<div class="space-y-3">
+<div class="flex items-center gap-4 p-4 rounded-xl border border-rose-100 bg-rose-50/50 dark:bg-rose-900/10 dark:border-rose-900/30">
+<div class="p-2 bg-rose-500 text-white rounded-lg">
+<span class="material-symbols-outlined text-[20px]">allergy</span>
+</div>
+<div>
+<p class="text-sm font-black text-rose-600 dark:text-rose-400">Severe Allergy: Penicillin</p>
+<p class="text-xs text-rose-500/80">Confirmed in 2018. Reaction: Anaphylaxis risk.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl border border-amber-100 bg-amber-50/50 dark:bg-amber-900/10 dark:border-amber-900/30">
+<div class="p-2 bg-amber-500 text-white rounded-lg">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div>
+<p class="text-sm font-black text-amber-600 dark:text-amber-400">Family History: Type 2 Diabetes</p>
+<p class="text-xs text-amber-500/80">Maternal side history. Regular monitoring recommended.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Current Medications -->
+<div class="space-y-4">
+<h3 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-gold" style="color: #daa60b;">pill</span>
+                                Prescriptions
+                            </h3>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+<div class="p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Atorvastatin</p>
+<p class="text-xs text-slate-500">10mg • Daily (Evening)</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Active</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Omeprazole</p>
+<p class="text-xs text-slate-500">20mg • Daily (Morning)</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase">Active</span>
+</div>
+<div class="p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-800 dark:text-slate-200">Ibuprofen</p>
+<p class="text-xs text-slate-500">400mg • As needed for pain</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500 uppercase">On-hold</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

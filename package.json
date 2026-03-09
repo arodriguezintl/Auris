@@ -1,0 +1,21 @@
+{
+  "name": "medisync-pro",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@auris/backend\" \"npm run dev --workspace=@auris/web\"",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0",
+    "turbo": "^1.11.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

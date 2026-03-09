@@ -1,0 +1,8 @@
+﻿node_modules/
+.env
+.next/
+.vscode/
+dist/
+packages/*/node_modules/
+packages/*/.next/
+packages/*/dist/
